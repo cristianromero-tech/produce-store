@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Roots — Eco Market | Fresh From Neighboring Farms</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#214030',
+                            dark: '#162C21',
+                            light: '#335E48',
+                        },
+                        sage: {
+                            DEFAULT: '#6E8872',
+                            light: '#DFE6DF',
+                            soft: '#F0F4F0',
+                        },
+                        cream: {
+                            DEFAULT: '#F9F6F0',
+                            dark: '#EFEAE0',
+                        },
+                        earth: {
+                            DEFAULT: '#B46A46',
+                            dark: '#935233',
+                            light: '#F5EAE4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #F9F6F0;
+            color: #214030;
+        }
+        .page-section {
+            display: none;
+            animation: fadeSlide 0.3s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F9F6F0; }
+        ::-webkit-scrollbar-thumb { background: #C2CEC2; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6E8872; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-sage selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sage-light shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full bg-forest text-cream flex items-center justify-center shadow-sm group-hover:bg-earth transition-colors">
+                        <i data-lucide="sprout" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-tight text-forest block leading-none">Local Roots</span>
+                        <span class="text-[11px] uppercase tracking-widest text-earth font-semibold">Eco Market</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors bg-sage-light text-forest">Home</button>
+                    <button onclick="navigateTo('products')" data-nav="products" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-forest/75 hover:text-forest hover:bg-sage-soft">Farm Products</button>
+                    <button onclick="navigateTo('harvest')" data-nav="harvest" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-forest/75 hover:text-forest hover:bg-sage-soft">Bring Your Harvest</button>
+                    <button onclick="navigateTo('ecoguide')" data-nav="ecoguide" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-forest/75 hover:text-forest hover:bg-sage-soft">Eco-Guide</button>
+                    <button onclick="navigateTo('store')" data-nav="store" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-forest/75 hover:text-forest hover:bg-sage-soft">Our Store & Contact</button>
+                </nav>
+
+                <!-- Cart Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-forest hover:bg-forest-dark text-cream px-4 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm active:scale-95">
+                        <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Reserve Bag</span>
+                        <span id="cart-badge" class="bg-earth text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-forest hover:bg-sage-soft focus:outline-none" aria-label="Toggle menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-sage-light px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav-mobile="home" class="w-full text-left block px-4 py-3 rounded-xl text-base font-semibold text-forest bg-sage-light">Home</button>
+            <button onclick="navigateTo('products'); toggleMobileMenu();" data-nav-mobile="products" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-forest/80 hover:bg-sage-soft">Farm Products</button>
+            <button onclick="navigateTo('harvest'); toggleMobileMenu();" data-nav-mobile="harvest" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-forest/80 hover:bg-sage-soft">Bring Your Harvest</button>
+            <button onclick="navigateTo('ecoguide'); toggleMobileMenu();" data-nav-mobile="ecoguide" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-forest/80 hover:bg-sage-soft">Eco-Guide</button>
+            <button onclick="navigateTo('store'); toggleMobileMenu();" data-nav-mobile="store" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-forest/80 hover:bg-sage-soft">Our Store & Contact</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN SPA CONTENT ==================== -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- 1. VIEW: HOME                                             -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero -->
+            <div class="relative bg-forest text-cream overflow-hidden">
+                <div class="absolute inset-0 opacity-25">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80" onerror="this.style.display='none'" alt="Fresh organic produce at local eco market" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-forest via-forest/90 to-forest/50"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sage/30 text-sage-light text-xs font-semibold uppercase tracking-wider mb-6 border border-sage/40">
+                            <i data-lucide="leaf" class="w-3.5 h-3.5"></i> Farm-to-Store Community Market
+                        </span>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                            Fresh From Local Soil to <span class="italic text-sage-light font-normal">Our Neighborhood Store</span>
+                        </h1>
+                        <p class="text-cream/85 text-lg leading-relaxed mb-8">
+                            Neighbors plant, harvest, and drop off clean, seasonal food at our store. Reserve your weekly basket online for zero-waste pickup or bring your own harvest to sell fairly.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="navigateTo('products')" class="inline-flex items-center justify-center gap-2 bg-earth hover:bg-earth-dark text-white px-7 py-3.5 rounded-full font-semibold transition-all shadow-md hover:shadow-lg">
+                                <i data-lucide="shopping-basket" class="w-5 h-5"></i> Shop Farm Products
+                            </button>
+                            <button onclick="navigateTo('harvest')" class="inline-flex items-center justify-center gap-2 bg-cream/10 hover:bg-cream/20 border border-cream/30 text-cream px-7 py-3.5 rounded-full font-semibold transition-all">
+                                <i data-lucide="sprout" class="w-5 h-5"></i> Bring Your Harvest
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-earth font-semibold text-xs uppercase tracking-widest">Community Cycle</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1 mb-3">How Local Roots Works</h2>
+                    <p class="text-forest/70">A short, transparent supply chain that keeps money in the community and plastics out of the landfill.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="relative bg-white p-8 rounded-2xl border border-sage-light shadow-sm">
+                        <span class="text-4xl font-serif font-bold text-sage/40 absolute top-5 right-6">01</span>
+                        <div class="w-12 h-12 rounded-xl bg-sage-soft text-forest flex items-center justify-center mb-5">
+                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">Growers Plant & Harvest</h3>
+                        <p class="text-sm text-forest/75 leading-relaxed">Local families and backyard farmers grow vegetables, fruits, herbs, honey, and grains using regenerative, chemical-free methods.</p>
+                    </div>
+                    <div class="relative bg-white p-8 rounded-2xl border border-sage-light shadow-sm">
+                        <span class="text-4xl font-serif font-bold text-sage/40 absolute top-5 right-6">02</span>
+                        <div class="w-12 h-12 rounded-xl bg-earth-light text-earth-dark flex items-center justify-center mb-5">
+                            <i data-lucide="truck" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">Delivered to Our Store</h3>
+                        <p class="text-sm text-forest/75 leading-relaxed">Freshly picked harvests are dropped off in reusable crates at our neighborhood storefront and weighed for fair, direct payout.</p>
+                    </div>
+                    <div class="relative bg-white p-8 rounded-2xl border border-sage-light shadow-sm">
+                        <span class="text-4xl font-serif font-bold text-sage/40 absolute top-5 right-6">03</span>
+                        <div class="w-12 h-12 rounded-xl bg-sage-soft text-forest flex items-center justify-center mb-5">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">Neighbors Reserve & Pick Up</h3>
+                        <p class="text-sm text-forest/75 leading-relaxed">Browse what just arrived, reserve your items online, and swing by the store with your cloth tote or glass jars to pick up.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Seasonal Highlights -->
+            <div class="bg-cream-dark/70 border-y border-sage-light py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-earth font-semibold text-xs uppercase tracking-widest">Picked This Week</span>
+                            <h2 class="font-serif text-3xl font-bold text-forest mt-1">Featured Seasonal Highlights</h2>
+                        </div>
+                        <button onclick="navigateTo('products')" class="inline-flex items-center gap-1.5 text-forest font-semibold hover:text-earth transition-colors">
+                            Browse full market <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grower CTA Banner -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="bg-forest rounded-3xl p-8 sm:p-12 text-cream flex flex-col lg:flex-row items-center justify-between gap-8 shadow-lg">
+                    <div class="max-w-xl">
+                        <h2 class="font-serif text-3xl font-bold mb-3">Growing extra produce in your garden or farm?</h2>
+                        <p class="text-cream/80 leading-relaxed">Register your upcoming harvest in minutes. Drop it off at Local Roots and connect directly with neighbors who value clean, locally grown food.</p>
+                    </div>
+                    <button onclick="navigateTo('harvest')" class="shrink-0 bg-earth hover:bg-earth-dark text-white px-8 py-4 rounded-full font-semibold transition-all shadow-md">
+                        Register a Harvest Delivery
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. VIEW: FARM PRODUCTS                                    -->
+        <!-- ========================================================= -->
+        <section id="page-products" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="text-earth font-semibold text-xs uppercase tracking-widest">Direct From Growers</span>
+                        <h1 class="font-serif text-4xl font-bold text-forest mt-1">Farm Products</h1>
+                        <p class="text-forest/70 mt-2 max-w-2xl">Reserve fresh harvests currently in stock or arriving soon at our store. Pay in person when you pick up.</p>
+                    </div>
+                    <div class="relative w-full md:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-sage absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="product-search" oninput="renderProducts()" placeholder="Search tomatoes, honey, grower..." class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-sage-light focus:outline-none focus:border-forest text-sm shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 mb-8" id="category-pills">
+                    <button onclick="setCategory('All')" data-cat="All" class="cat-pill px-5 py-2 rounded-full text-sm font-semibold transition-all bg-forest text-cream shadow-sm">All</button>
+                    <button onclick="setCategory('Vegetables')" data-cat="Vegetables" class="cat-pill px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-forest border border-sage-light hover:bg-sage-soft">Vegetables</button>
+                    <button onclick="setCategory('Fruits')" data-cat="Fruits" class="cat-pill px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-forest border border-sage-light hover:bg-sage-soft">Fruits</button>
+                    <button onclick="setCategory('Dairy & Honey')" data-cat="Dairy & Honey" class="cat-pill px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-forest border border-sage-light hover:bg-sage-soft">Dairy & Honey</button>
+                    <button onclick="setCategory('Herbs')" data-cat="Herbs" class="cat-pill px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-forest border border-sage-light hover:bg-sage-soft">Herbs</button>
+                    <button onclick="setCategory('Grains')" data-cat="Grains" class="cat-pill px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-forest border border-sage-light hover:bg-sage-soft">Grains</button>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="products-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-sage-light">
+                    <i data-lucide="search-x" class="w-12 h-12 text-sage/60 mx-auto mb-3"></i>
+                    <h3 class="font-serif text-xl font-bold text-forest">No products found</h3>
+                    <p class="text-sm text-forest/65 mt-1">Try switching categories or clearing your search query.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. VIEW: BRING YOUR HARVEST                               -->
+        <!-- ========================================================= -->
+        <section id="page-harvest" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-earth font-semibold text-xs uppercase tracking-widest">For Local Growers</span>
+                    <h1 class="font-serif text-4xl font-bold text-forest mt-1">Bring Your Harvest</h1>
+                    <p class="text-forest/75 mt-2">Have fresh crops, herbs, honey, or grains ready to share? Register your upcoming delivery below so our team can prepare shelf space and notify neighbors.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Submission Form -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl border border-sage-light shadow-sm overflow-hidden">
+                        <div class="bg-forest px-7 py-5 text-cream">
+                            <h2 class="font-serif text-2xl font-bold">Register a Harvest Delivery</h2>
+                            <p class="text-cream/80 text-sm mt-1">Entries are saved locally and appear immediately in the pending deliveries list.</p>
+                        </div>
+                        <form id="harvest-form" onsubmit="handleHarvestSubmit(event)" class="p-7 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1.5">Crop / Product Name *</label>
+                                    <input type="text" required name="cropName" placeholder="e.g. Heirloom Roma Tomatoes" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1.5">Category *</label>
+                                    <select name="category" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                        <option value="Vegetables">Vegetables</option>
+                                        <option value="Fruits">Fruits</option>
+                                        <option value="Dairy & Honey">Dairy & Honey</option>
+                                        <option value="Herbs">Herbs</option>
+                                        <option value="Grains">Grains</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1.5">Estimated Quantity / Weight *</label>
+                                    <input type="text" required name="quantity" placeholder="e.g. 20 kg or 15 bunches" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1.5">Harvest / Drop-Off Date *</label>
+                                    <input type="date" required name="harvestDate" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1.5">Grower Name / Farm *</label>
+                                    <input type="text" required name="growerName" placeholder="e.g. Green Hollow Garden" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1.5">Phone or Email *</label>
+                                    <input type="text" required name="contact" placeholder="e.g. (555) 392-1104" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-forest mb-1.5">Organic / Sustainable Practices Note</label>
+                                <textarea name="practices" rows="3" placeholder="Tell us about your growing methods (e.g., no synthetic pesticides, compost-fed soil, rain-irrigated)..." class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-earth hover:bg-earth-dark text-white font-semibold py-3.5 rounded-full transition-all shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Submit Harvest Delivery
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Dynamic List of Submitted Deliveries -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-serif text-2xl font-bold text-forest">Pending Deliveries</h2>
+                            <span id="deliveries-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-light text-forest">0</span>
+                        </div>
+                        <p class="text-xs text-forest/70">Recent harvest registrations scheduled for drop-off at our storefront (stored in your browser's <code>localStorage</code>).</p>
+                        <div id="deliveries-list" class="space-y-3">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. VIEW: ECO-GUIDE                                        -->
+        <!-- ========================================================= -->
+        <section id="page-ecoguide" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-earth font-semibold text-xs uppercase tracking-widest">Learn & Grow</span>
+                    <h1 class="font-serif text-4xl font-bold text-forest mt-1">Eco-Guide & Sustainability Tips</h1>
+                    <p class="text-forest/75 mt-2">Practical guides on zero-waste shopping, regenerative growing, composting, and supporting local food ecosystems.</p>
+                </div>
+
+                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. VIEW: OUR STORE & CONTACT                              -->
+        <!-- ========================================================= -->
+        <section id="page-store" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-earth font-semibold text-xs uppercase tracking-widest">Visit Us</span>
+                    <h1 class="font-serif text-4xl font-bold text-forest mt-1">Our Store & Contact</h1>
+                    <p class="text-forest/75 mt-2">Stop by to pick up your reserved basket, bring reusable jars for bulk goods, or drop off your fresh harvest.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Store Details -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="bg-white p-7 rounded-2xl border border-sage-light shadow-sm flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-sage-soft text-forest flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-forest">Store Location</h3>
+                                <p class="text-sm text-forest/75 mt-1">742 Evergreen Lane, Meadowbrook District<br>Corner of Maple Street & Community Park</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-2xl border border-sage-light shadow-sm">
+                                <div class="flex items-center gap-2 text-earth font-semibold text-sm mb-2">
+                                    <i data-lucide="clock" class="w-4 h-4"></i> Store Hours
+                                </div>
+                                <p class="text-sm font-semibold text-forest">Tue – Sat</p>
+                                <p class="text-sm text-forest/70">8:00 AM – 6:30 PM</p>
+                                <p class="text-sm font-semibold text-forest mt-2">Sunday</p>
+                                <p class="text-sm text-forest/70">9:00 AM – 2:00 PM</p>
+                                <p class="text-xs text-sage mt-2">Closed Mondays for deep cleaning</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-sage-light shadow-sm">
+                                <div class="flex items-center gap-2 text-forest font-semibold text-sm mb-2">
+                                    <i data-lucide="truck" class="w-4 h-4"></i> Grower Drop-Off Hours
+                                </div>
+                                <p class="text-sm font-semibold text-forest">Mon, Wed & Fri</p>
+                                <p class="text-sm text-forest/70">6:30 AM – 11:00 AM</p>
+                                <p class="text-xs text-earth mt-2">*Please register your harvest online first so we can reserve crate space.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-forest text-cream p-7 rounded-2xl shadow-sm space-y-3">
+                            <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+                                <i data-lucide="recycle" class="w-5 h-5 text-sage-light"></i> Zero-Waste Pickup & Commitments
+                            </h3>
+                            <ul class="text-sm text-cream/85 space-y-2 list-disc list-inside leading-relaxed">
+                                <li>Please bring your own cloth totes, mesh bags, or clean glass jars for pickup.</li>
+                                <li>100% of unsold fresh produce is composted or donated to the neighborhood pantry.</li>
+                                <li>Direct, fair payout to growers with zero middleman markups.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-white p-8 rounded-3xl border border-sage-light shadow-sm">
+                            <h2 class="font-serif text-2xl font-bold text-forest mb-2">Send Us a Message</h2>
+                            <p class="text-sm text-forest/70 mb-6">Questions about a reservation, seasonal availability, or becoming a grower? We’d love to hear from you.</p>
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-forest mb-1">Full Name *</label>
+                                        <input type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-forest mb-1">Email Address *</label>
+                                        <input type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1">Subject *</label>
+                                    <select class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm">
+                                        <option>Order / Pickup Question</option>
+                                        <option>Selling My Harvest</option>
+                                        <option>Workshops & Community Events</option>
+                                        <option>General Feedback</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-forest mb-1">Message *</label>
+                                    <textarea required rows="4" placeholder="How can we help?" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light focus:outline-none focus:border-forest text-sm resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-forest hover:bg-forest-dark text-cream font-semibold py-3.5 rounded-full transition-colors shadow-sm">
+                                    Send Message
+                                </button>
+                            </form>
+                            <div id="contact-success" class="hidden mt-4 p-4 rounded-xl bg-sage-soft border border-sage text-forest text-sm font-medium text-center">
+                                Thank you for reaching out! Our store team will reply within 24 hours.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forest-dark text-cream/85 border-t border-forest mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-8 border-b border-cream/10">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-sage/30 text-sage-light flex items-center justify-center">
+                            <i data-lucide="sprout" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-cream">Local Roots</span>
+                    </div>
+                    <p class="text-sm text-cream/70 leading-relaxed">Neighborhood eco market connecting local growers directly with families through plastic-free pickup.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-cream text-sm uppercase tracking-wider mb-3">Explore</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-sage-light transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('products')" class="hover:text-sage-light transition-colors">Farm Products</button></li>
+                        <li><button onclick="navigateTo('harvest')" class="hover:text-sage-light transition-colors">Bring Your Harvest</button></li>
+                        <li><button onclick="navigateTo('ecoguide')" class="hover:text-sage-light transition-colors">Eco-Guide</button></li>
+                        <li><button onclick="navigateTo('store')" class="hover:text-sage-light transition-colors">Our Store & Contact</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-cream text-sm uppercase tracking-wider mb-3">Store Info</h4>
+                    <ul class="space-y-2 text-sm text-cream/75">
+                        <li>742 Evergreen Lane, Meadowbrook</li>
+                        <li>hello@localrootsmarket.org</li>
+                        <li>+1 (555) 482-9103</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between text-xs text-cream/55 gap-2">
+                <p>&copy; 2026 Local Roots — Eco Market. All rights reserved.</p>
+                <p>Clean Soil · Fair Trade · Zero Waste</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== RESERVATION CART DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-forest-dark/45 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 bg-forest text-cream flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-basket" class="w-5 h-5 text-sage-light"></i>
+                <h2 class="font-serif text-xl font-bold">Pickup Reservation</h2>
+            </div>
+            <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-white/10 transition-colors" aria-label="Close cart">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Cart items rendered by JS -->
+        </div>
+
+        <div class="p-6 bg-white border-t border-sage-light space-y-4">
+            <div class="flex items-center justify-between text-forest">
+                <span class="font-medium text-sm">Estimated Total (pay at pickup)</span>
+                <span id="cart-total" class="font-serif text-2xl font-bold">$0.00</span>
+            </div>
+            <p class="text-xs text-forest/65 flex items-start gap-1.5">
+                <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5 text-earth"></i>
+                Bring a reusable bag or jar when you pick up your reservation at 742 Evergreen Lane.
+            </p>
+            <button id="confirm-reserve-btn" onclick="confirmReservation()" class="w-full bg-earth hover:bg-earth-dark text-white font-semibold py-3.5 rounded-full transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                Confirm Pickup Reservation
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== ECO-GUIDE READING MODAL ==================== -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/55 backdrop-blur-xs">
+        <div class="bg-cream rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-sage-light">
+            <div class="relative h-56 sm:h-64">
+                <img id="modal-article-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeArticleModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cream/95 hover:bg-white text-forest flex items-center justify-center shadow-md">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modal-article-tag" class="absolute bottom-4 left-6 bg-forest text-cream text-xs font-semibold px-3 py-1 rounded-full"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h2 id="modal-article-title" class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-4"></h2>
+                <div id="modal-article-content" class="text-forest/80 space-y-4 text-sm sm:text-base leading-relaxed"></div>
+                <div class="mt-8 pt-6 border-t border-sage-light flex justify-end">
+                    <button onclick="closeArticleModal()" class="px-6 py-2.5 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-dark transition-colors">
+                        Close Article
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-forest text-cream px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+        <i data-lucide="check-circle" class="w-4 h-4 text-sage-light shrink-0"></i>
+        <span id="toast-msg">Done!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Heirloom Cherry Tomatoes",
+                category: "Vegetables",
+                grower: "Rosa Miller",
+                origin: "North Ridge Garden",
+                price: 4.50,
+                unit: "pint",
+                available: 18,
+                featured: true,
+                image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Crisp Butterhead Lettuce",
+                category: "Vegetables",
+                grower: "Carlos Vega",
+                origin: "Willow Creek Farm",
+                price: 3.25,
+                unit: "head",
+                available: 24,
+                featured: true,
+                image: "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Wildflower Raw Honey",
+                category: "Dairy & Honey",
+                grower: "Oak Hollow Apiary",
+                origin: "Cedar Valley",
+                price: 11.50,
+                unit: "12 oz jar",
+                available: 10,
+                featured: true,
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Organic Strawberries",
+                category: "Fruits",
+                grower: "Elena Brooks",
+                origin: "Sunburst Terrace",
+                price: 5.75,
+                unit: "basket",
+                available: 14,
+                featured: true,
+                image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Farmhouse Goat Cheese",
+                category: "Dairy & Honey",
+                grower: "Meadowbell Dairy",
+                origin: "Pine Hill",
+                price: 8.25,
+                unit: "8 oz log",
+                available: 9,
+                featured: false,
+                image: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Fresh Basil & Mint Bundle",
+                category: "Herbs",
+                grower: "Clara Jenkins",
+                origin: "Backyard Beds",
+                price: 2.75,
+                unit: "bunch",
+                available: 28,
+                featured: false,
+                image: "https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "Rainbow Heirloom Carrots",
+                category: "Vegetables",
+                grower: "Peter Morales",
+                origin: "Riverbend Plot",
+                price: 3.90,
+                unit: "bunch",
+                available: 16,
+                featured: false,
+                image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "Stone-Ground Heirloom Quinoa",
+                category: "Grains",
+                grower: "Highland Grain Co-op",
+                origin: "Upper Valley",
+                price: 6.40,
+                unit: "1 lb bag",
+                available: 22,
+                featured: false,
+                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        const ARTICLES = [
+            {
+                id: 1,
+                tag: "Composting",
+                title: "How to Start Odor-Free Kitchen Composting",
+                summary: "Turn vegetable peels and coffee grounds into rich black gold for your garden using the simple green-to-brown balance rule.",
+                image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80",
+                content: [
+                    "Nearly 40% of household waste consists of organic scraps that could nourish local soil instead of producing methane in a landfill.",
+                    "<strong>1. Balance Greens & Browns:</strong> For every layer of moist food scraps (greens like veggie peels and coffee grounds), add an equal layer of dry carbon material (browns like shredded cardboard or dry leaves). This prevents moisture buildup and eliminates bad odors.",
+                    "<strong>2. Keep It Aerated:</strong> Turn or stir your bin once a week so beneficial microbes get the oxygen they need to break material down quickly.",
+                    "<strong>3. What to Skip:</strong> Leave meat, dairy, oils, and heavily cooked greasy foods out of small home bins to keep pests away."
+                ]
+            },
+            {
+                id: 2,
+                tag: "Zero Waste",
+                title: "Building a Plastic-Free Market Kit",
+                summary: "Simple swaps for your weekly grocery run that cut down single-use plastic bags, clamshells, and packaging.",
+                image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+                content: [
+                    "Going low-waste starts with habit, not perfection. Keeping a dedicated market kit by your front door makes plastic-free shopping effortless.",
+                    "<strong>Essential Items:</strong> Two sturdy cotton totes for heavy root vegetables, three breathable mesh bags for greens and herbs, and a couple of lightweight glass jars for bulk grains or honey.",
+                    "<strong>Why It Matters:</strong> Buying straight from neighborhood growers at Local Roots avoids foam trays, shrink wrap, and long-haul refrigerated shipping."
+                ]
+            },
+            {
+                id: 3,
+                tag: "Urban Gardening",
+                title: "Growing Kitchen Herbs on a Sunny Balcony",
+                summary: "You don't need acreage to harvest fresh flavor. Learn which herbs thrive in containers with minimal effort.",
+                image: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=80",
+                content: [
+                    "A bright windowsill or small patio is plenty of room to start producing your own culinary herbs year-round.",
+                    "<strong>Best Beginner Herbs:</strong> Basil, mint (always give mint its own pot!), rosemary, chives, and cilantro grow rapidly in 6-to-8-inch containers with good drainage holes.",
+                    "<strong>Soil & Water:</strong> Blend organic potting mix with a handful of finished compost, and water early in the morning whenever the top inch of soil feels dry."
+                ]
+            },
+            {
+                id: 4,
+                tag: "Regenerative Food",
+                title: "Why Short Supply Chains Taste Better",
+                summary: "Discover how eating food harvested within 25 miles boosts nutrition, supports family farms, and cuts carbon emissions.",
+                image: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80",
+                content: [
+                    "Produce grown for long-distance shipping is often harvested underripe and selected for shelf life rather than flavor or nutrient density.",
+                    "<strong>Picked at Peak Ripeness:</strong> When local growers bring crops directly to our store, fruit and vegetables stay on the plant until they reach peak sweetness and vitamin content.",
+                    "<strong>Stronger Communities:</strong> Every dollar spent on locally grown goods circulates longer inside the neighborhood economy."
+                ]
+            }
+        ];
+
+        const DEFAULT_DELIVERIES = [
+            {
+                id: 101,
+                cropName: "Purple Kale & Chard",
+                category: "Vegetables",
+                quantity: "14 bunches",
+                harvestDate: "2026-12-27",
+                growerName: "Sunny Patch Backyard",
+                contact: "(555) 294-7821",
+                practices: "No synthetic sprays, compost-mulched raised beds."
+            },
+            {
+                id: 102,
+                cropName: "Raw Comb Honey",
+                category: "Dairy & Honey",
+                quantity: "8 jars",
+                harvestDate: "2026-12-28",
+                growerName: "Meadow Creek Bees",
+                contact: "bees@meadowcreek.org",
+                practices: "Unfiltered, pesticide-free wildflower pasture."
+            }
+        ];
+
+        let currentCategory = 'All';
+        let cart = [];
+        let deliveries = JSON.parse(localStorage.getItem('localroots_deliveries')) || DEFAULT_DELIVERIES;
+
+        const formatUSD = (v) => '$' + Number(v).toFixed(2);
+
+        // SPA Navigation
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors bg-sage-light text-forest';
+                } else {
+                    btn.className = 'nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-forest/75 hover:text-forest hover:bg-sage-soft';
+                }
+            });
+
+            document.querySelectorAll('[data-nav-mobile]').forEach(btn => {
+                if (btn.dataset.navMobile === pageId) {
+                    btn.className = 'w-full text-left block px-4 py-3 rounded-xl text-base font-semibold text-forest bg-sage-light';
+                } else {
+                    btn.className = 'w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-forest/80 hover:bg-sage-soft';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Products Rendering
+        function createProductCard(product) {
+            return `
+                <article class="bg-white rounded-2xl border border-sage-light overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-sage-soft">
+                        <img src="${product.image}" onerror="this.src='https://placehold.co/600x400/DFE6DF/214030?text=Local+Roots'" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-cream/95 text-forest text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs">
+                            ${product.category}
+                        </span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-serif text-lg font-bold text-forest leading-snug">${product.name}</h3>
+                        <p class="text-xs text-forest/65 mt-1 flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-earth"></i> ${product.grower} · ${product.origin}
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-sage-soft flex items-end justify-between gap-2 mt-4">
+                            <div>
+                                <span class="text-xl font-bold text-forest">${formatUSD(product.price)}</span>
+                                <span class="text-xs text-forest/60 block">per ${product.unit}</span>
+                            </div>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-sage-soft text-forest">
+                                ${product.available} left
+                            </span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="mt-4 w-full bg-forest hover:bg-forest-dark text-cream text-sm font-semibold py-2.5 rounded-full transition-colors flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Add to Reserve Bag
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderFeatured() {
+            document.getElementById('home-featured-grid').innerHTML = PRODUCTS.filter(p => p.featured).map(createProductCard).join('');
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-pill px-5 py-2 rounded-full text-sm font-semibold transition-all bg-forest text-cream shadow-sm';
+                } else {
+                    btn.className = 'cat-pill px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-forest border border-sage-light hover:bg-sage-soft';
+                }
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const query = document.getElementById('product-search').value.toLowerCase().trim();
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = currentCategory === 'All' || p.category === currentCategory;
+                const matchQuery = p.name.toLowerCase().includes(query) ||
+                                   p.grower.toLowerCase().includes(query) ||
+                                   p.origin.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            const grid = document.getElementById('products-grid');
+            const empty = document.getElementById('products-empty');
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(createProductCard).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // Reservation Cart Drawer
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(i => i.id === productId);
+            if (existing) {
+                if (existing.qty < product.available) {
+                    existing.qty += 1;
+                    showToast(`Added another ${product.name} to your bag.`);
+                } else {
+                    showToast(`Maximum available stock reached for ${product.name}.`);
+                }
+            } else {
+                cart.push({ ...product, qty: 1 });
+                showToast(`${product.name} added to your reserve bag.`);
+            }
+            updateCartUI();
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            } else if (item.qty > item.available) {
+                item.qty = item.available;
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('cart-total').textContent = formatUSD(totalPrice);
+            document.getElementById('confirm-reserve-btn').disabled = cart.length === 0;
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-forest/60">
+                        <i data-lucide="shopping-basket" class="w-12 h-12 mx-auto mb-3 text-sage"></i>
+                        <p class="font-semibold text-forest">Your reserve bag is empty</p>
+                        <p class="text-xs mt-1">Browse Farm Products to reserve fresh harvests.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-3 bg-white p-3.5 rounded-2xl border border-sage-light items-center">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/DFE6DF/214030?text=Item'" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-grow min-w-0">
+                            <h4 class="font-semibold text-sm text-forest truncate">${item.name}</h4>
+                            <p class="text-xs text-forest/60">${formatUSD(item.price)} / ${item.unit}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-sage-soft hover:bg-sage text-forest flex items-center justify-center text-xs font-bold">-</button>
+                                <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-sage-soft hover:bg-sage text-forest flex items-center justify-center text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="font-bold text-sm text-forest block">${formatUSD(item.price * item.qty)}</span>
+                            <button onclick="updateCartQty(${item.id}, -999)" class="text-[11px] text-earth hover:underline mt-1">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function confirmReservation() {
+            if (cart.length === 0) return;
+            const code = 'LR-' + Math.floor(1000 + Math.random() * 9000);
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+            showToast(`Reservation ${code} confirmed! Total ${formatUSD(total)} due at pickup.`);
+        }
+
+        // Bring Your Harvest (localStorage)
+        function renderDeliveries() {
+            const container = document.getElementById('deliveries-list');
+            document.getElementById('deliveries-count').textContent = `${deliveries.length} pending`;
+            if (deliveries.length === 0) {
+                container.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-sage-light text-center text-sm text-forest/65">No pending deliveries yet.</div>`;
+                return;
+            }
+            container.innerHTML = deliveries.map(d => `
+                <div class="bg-white p-5 rounded-2xl border border-sage-light shadow-sm">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-earth">${d.category}</span>
+                            <h3 class="font-serif text-lg font-bold text-forest leading-tight">${d.cropName}</h3>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-soft text-forest shrink-0">${d.quantity}</span>
+                    </div>
+                    <p class="text-xs text-forest/75 mt-2 flex items-center gap-1.5">
+                        <i data-lucide="user" class="w-3.5 h-3.5 text-sage"></i> ${d.growerName} · <i data-lucide="calendar" class="w-3.5 h-3.5 text-sage"></i> ${d.harvestDate}
+                    </p>
+                    ${d.practices ? `<p class="text-xs text-forest/65 mt-2 italic">"${d.practices}"</p>` : ''}
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function handleHarvestSubmit(e) {
+            e.preventDefault();
+            const f = e.target;
+            const entry = {
+                id: Date.now(),
+                cropName: f.cropName.value.trim(),
+                category: f.category.value,
+                quantity: f.quantity.value.trim(),
+                harvestDate: f.harvestDate.value,
+                growerName: f.growerName.value.trim(),
+                contact: f.contact.value.trim(),
+                practices: f.practices.value.trim()
+            };
+            deliveries.unshift(entry);
+            localStorage.setItem('localroots_deliveries', JSON.stringify(deliveries));
+            f.reset();
+            renderDeliveries();
+            showToast(`Harvest delivery "${entry.cropName}" registered!`);
+        }
+
+        // Eco-Guide Articles & Modal
+        function renderArticles() {
+            document.getElementById('articles-grid').innerHTML = ARTICLES.map(art => `
+                <article class="bg-white rounded-2xl border border-sage-light overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row">
+                    <div class="sm:w-2/5 h-48 sm:h-auto relative overflow-hidden">
+                        <img src="${art.image}" onerror="this.src='https://placehold.co/600x400/DFE6DF/214030?text=Eco-Guide'" alt="${art.title}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="sm:w-3/5 p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-earth">${art.tag}</span>
+                            <h3 class="font-serif text-xl font-bold text-forest mt-1 mb-2 leading-snug">${art.title}</h3>
+                            <p class="text-sm text-forest/75 leading-relaxed">${art.summary}</p>
+                        </div>
+                        <button onclick="openArticleModal(${art.id})" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-earth transition-colors">
+                            Read full article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openArticleModal(id) {
+            const art = ARTICLES.find(a => a.id === id);
+            if (!art) return;
+            document.getElementById('modal-article-img').src = art.image;
+            document.getElementById('modal-article-tag').textContent = art.tag;
+            document.getElementById('modal-article-title').textContent = art.title;
+            document.getElementById('modal-article-content').innerHTML = art.content.map(p => `<p>${p}</p>`).join('');
+            const modal = document.getElementById('article-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Contact Form
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            const msg = document.getElementById('contact-success');
+            msg.classList.remove('hidden');
+            showToast('Message sent! Thank you for contacting Local Roots.');
+            setTimeout(() => msg.classList.add('hidden'), 6000);
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFeatured();
+            renderProducts();
+            renderDeliveries();
+            renderArticles();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
